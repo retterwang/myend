@@ -82,21 +82,3 @@ class MyMongo1():
 
     def delete(self, tiaojian: dict):
         self.table_user.delete_one(tiaojian)
-
-
-if __name__ == '__main__':
-    # table = 'test1'
-    # # x = MyMongo1(table).find({"_id": "202040030805"})
-    # print(x)
-    # x = MyMongo1()
-    # MyMongo1(table).save(
-    #     [{"_id": "111", "名字112345": "qeqw1re1332"},
-    #      {"_id": "222", "名字112345": "qeqw1re1332"}])
-    # # 更新
-    # # MyMongo1(table).update({"_id": "202040030805"}, {" 字112345": "11xxx"})
-
-    # 创建 MyMongo1 实例对象
-    mongo = MyMongo1(ip='192.168.2.2', port=27018, username='root', password='y1C;r;K:27ZO-PQnb>X3+5=f0@W9uePIJ',db_name='a1', table_name='t1')
-    # 查询 asd=123 的文档
-    result = mongo.table_user.find_one({'asd': 123})
-    print(result)
