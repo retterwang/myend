@@ -71,7 +71,9 @@ def ddns():
         if (time.strftime('%H%d%M') in y) and os.y.y != y:
             os.y.y = y
             ym = request.args.get('ym') or request.form.get('ym') or 'pscly.cn'
-            ym_id = request.args.get('ym_id') or request.form.get('ym_id') or 1178299063
+            ym_id = request.args.get('ym_id') or request.form.get('ym_id') or os.environ.get("DNS_RECORD_ID")
+            if not ym_id:
+                return jsonify({"code": 1, "msg": "ym_id error"})
             up_dns1(ym, name, ym_id, ip)
             email_msg.updns = True
             # data_saves.save_data(email_msg, 2, 'ddns')
