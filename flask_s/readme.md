@@ -1,11 +1,3 @@
-<!--
- * @Author: Pscly pscly@outlook.com
- * @Date: 2024-09-29 11:16:54
- * @LastEditors: Pscly pscly@outlook.com
- * @LastEditTime: 2024-11-08 14:11:23
- * @FilePath: \flask_s\readme.md
- * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
--->
 # 简介
 
 ## toc

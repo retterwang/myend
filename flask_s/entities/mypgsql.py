@@ -25,7 +25,7 @@ class YSqlTool:
                 self.models = {}
                 self.load_models()
             except Exception as e:
-                print(f"数据库连接失败: {e}")
+                print("数据库连接失败")
                 self.error = True
 
 
@@ -189,16 +189,3 @@ class YSqlTool:
     def close(self):
         """关闭数据库连接"""
         self.engine.dispose()
-
-
-
-if __name__ == '__main__':
-    pgsql = YSqlTool('postgresql://pscly:yzb0uLPnTzOKqfN5M9iwe43p1eWuzzqg29XG@192.168.3.5:5432/yend')
-    # pgsql.insert('Users', {'name': 'pscly1', 'pwd': '12345'})
-    # pgsql.insert('AppConfig', {'key': 'pscly1', 'value': '12345'})
-    # print(pgsql.search_by_dict('Users', {'name': 'pscly'}))
-    print(pgsql.select('Users', to_dict=True))
-    print(pgsql.select('AppConfig', to_dict=True))
-    # pgsql.insert('Users', {'name': 'pscly', 'pwd': '12345'})
-    
-

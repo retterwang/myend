@@ -36,8 +36,14 @@ def load_conf(mode: str, conf_name: str = "configs/config.yaml"):
     # with open(f"configs/{conf_name}", encoding="utf-8") as f:
     #     conf = yaml.safe_load(f)
     conf = parse_config(f"{conf_name}")
-    # save_json(conf[mode.upper()], 'configs/x.json')
-    return conf[mode.upper()]
+    selected = conf[mode.upper()]
+    selected["mongodb_user"] = os.getenv("MONGODB_USER") or "root"
+    selected["mongodb_pwd"] = os.getenv("MONGODB_PWD", "")
+    private = getattr(getattr(os, "y", None), "data2", None) or {}
+    selected["SQLALCHEMY_DATABASE_URI"] = (
+        os.getenv("SQLALCHEMY_DATABASE_URI") or private.get("SQLALCHEMY_DATABASE_URI", "")
+    )
+    return selected
 
 
 def load_json(path="configs/config.json"):
@@ -103,6 +109,8 @@ def create_app():
     mode = os.environ.get("MODE", "production")
     conf = load_conf(mode, "configs/config.yaml")  #读取的是yaml configs/config.
     conf.update(os.y.data2)
+    if os.getenv("SQLALCHEMY_DATABASE_URI"):
+        conf["SQLALCHEMY_DATABASE_URI"] = os.environ["SQLALCHEMY_DATABASE_URI"]
     app.config.update(conf)
 
     # 初始化数据库连接
@@ -112,7 +120,7 @@ def create_app():
 
     # 设置 Alembic 配置
     alembic_cfg = Config("alembic.ini")
-    alembic_cfg.set_main_option("sqlalchemy.url", app.config['SQLALCHEMY_DATABASE_URI'])
+    alembic_cfg.set_main_option("sqlalchemy.url", app.config['SQLALCHEMY_DATABASE_URI'].replace('%', '%%'))
 
     # 新增：检查并应用数据库迁移
     check_and_apply_migrations(app)
@@ -126,7 +134,7 @@ def create_app():
     os.y.y = []  # 用于验证判断
     static_folder = os.path.join(os.y.root_path1, "static")
     os.y.static_folder = static_folder
-    app.secret_key = "y_yend_001"
+    app.secret_key = os.environ.get("FLASK_SECRET_KEY") or os.urandom(32)
 
     # 注册api  # 其实可以街道方法中
     for router in routers:

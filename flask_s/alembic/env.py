@@ -32,8 +32,7 @@ def get_url():
     # 读取配置文件
     yaml_config = load_conf(mode, "configs/config.yaml")
     # 获取对应环境的数据库 URL
-    config.set_main_option("sqlalchemy.url", yaml_config["SQLALCHEMY_DATABASE_URI"])
-    print(yaml_config["SQLALCHEMY_DATABASE_URI"])
+    config.set_main_option("sqlalchemy.url", yaml_config["SQLALCHEMY_DATABASE_URI"].replace("%", "%%"))
     return yaml_config["SQLALCHEMY_DATABASE_URI"]
 
 get_url()

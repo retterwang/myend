@@ -11,28 +11,18 @@ services:
     environment:
       - TZ=Asia/Shanghai
       - NODETYPE=${NODETYPE}
-      - MONGODB_PWD=${MONGODB_PWD}
+      - PAY_URL=${PAY_URL:-}
+      - PAY_PID=${PAY_PID:-}
+      - PAY_KEY=${PAY_KEY:-}
+      - SERVER_URL=${SERVER_URL:-}
+      - DINGTALK_WEBHOOK=${DINGTALK_WEBHOOK:-}
+      - DINGTALK_SECRET=${DINGTALK_SECRET:-}
+      - SQLALCHEMY_DATABASE_URI=${SQLALCHEMY_DATABASE_URI:-}
+      - FLASK_SECRET_KEY=${FLASK_SECRET_KEY:-}
+      - MONGODB_PWD=${MONGODB_PWD:-}
+      - MONGODB_USER=${MONGODB_USER:-}
+      - E_TO=${E_TO:-}
     ports:
       - "31002:31001"
     volumes:
       - ./flask_s/:/app
-    # depends_on:
-    #   - y_end_mongodb 
-    # links:
-    #   - y_end_mongodb:y_end_mongodb
-
-  # y_end_mongodb:
-  #   image: mongo
-  #   container_name: y_end_mongodb
-  #   restart: always
-  #   ports:
-  #     - 27020:27017
-  #   volumes:
-  #     - ./mongo/mongo_data:/data/
-  #     - ./mongo/mongo_conf:/etc/mongodb/
-  #     - ./mongo/mongo_db:/data/db/
-  #   environment:
-  #     TZ: Asia/Shanghai
-  #     MONGO_INITDB_ROOT_USERNAME: root
-  #     MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_PWD:-mongodb_pwd1234}
-  #   command: mongod --directoryperdb --port 27017
