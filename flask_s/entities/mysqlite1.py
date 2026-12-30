@@ -80,29 +80,3 @@ class MySqlite:
         sql = f"DELETE FROM {self.table_name} WHERE {where_clause}"
         self.cursor.execute(sql, tuple(condition.values()))
         self.conn.commit()
-
-
-if __name__ == "__main__":
-    os.y = Dict(
-        {
-            "config": {
-                "sqlite_db_path": "mydatabase.db",
-            }
-        }
-    )
-    # 创建 MySqlite 实例对象
-    sqlite = MySqlite("user1")
-    # sqlite = MyMongo1('tt',ip='192.168.2.2', port=27018, username='root', password='y1C;r;K:27ZO-PQnb>X3+5=f0@W9uePIJ',db_name='yend1')
-    sqlite.save(
-        [
-            {"_id": "111", "name": "qeqw1re1332"},
-            {"_id": "222", "name": "qeqw1re1332"},
-            {"_id": "333", "name": "qeqw1re1332"},
-        ]
-    )
-    # 查询 asd=123 的文档
-    # result = sqlite.table_user.find_one({"name": 123})
-    # print(result)
-    all_data = sqlite.find_all()
-    for data in all_data:
-        print(data)

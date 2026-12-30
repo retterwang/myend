@@ -232,9 +232,9 @@ if __name__ == '__main__':
         db_manager.create_table('users', {'id': 'INTEGER PRIMARY KEY', 'name': 'TEXT', 'email': 'TEXT'})
 
         # 插入数据
-        db_manager.insert('users', {'name': 'Pscly', 'email': 'Pscly@qq.com'})
-        db_manager.insert('users', {'name': 'Pslsy1', 'email': 'Pslsy1@qq.com'})
-        db_manager.insert('users', {'name': 'Ps111', 'email': 'Pslsy1@qq.com'})
+        db_manager.insert('users', {'name': 'Pscly', 'email': 'demo@example.invalid'})
+        db_manager.insert('users', {'name': 'Pslsy1', 'email': 'demo@example.invalid'})
+        db_manager.insert('users', {'name': 'Ps111', 'email': 'demo@example.invalid'})
 
         # 查询数据
         users = db_manager.select('users')

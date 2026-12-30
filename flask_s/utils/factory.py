@@ -22,8 +22,11 @@ def load_conf(mode: str, conf_name: str = "config.yaml"):
     # with open(f"configs/{conf_name}", encoding="utf-8") as f:
     #     conf = yaml.safe_load(f)
     conf = parse_config(f"configs/{conf_name}")
-    save_json(conf[mode.upper()], 'configs/x.json')
-    return conf[mode.upper()]
+    selected = conf[mode.upper()]
+    selected["mongodb_user"] = os.getenv("MONGODB_USER") or "root"
+    selected["mongodb_pwd"] = os.getenv("MONGODB_PWD", "")
+    selected["SQLALCHEMY_DATABASE_URI"] = os.getenv("SQLALCHEMY_DATABASE_URI", "")
+    return selected
 
 
 def load_json(path="configs/y_data.json"):
@@ -59,7 +62,7 @@ def create_app():
     os.y.y = []  # 用于验证判断
     static_folder = os.path.join(os.y.root_path1, "static")
     os.y.static_folder = static_folder
-    app.secret_key = "y_yend_001"
+    app.secret_key = os.environ.get("FLASK_SECRET_KEY") or os.urandom(32)
 
     # 注册api  # 其实可以街道方法中
     for router in routers:

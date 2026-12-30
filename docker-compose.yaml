@@ -11,7 +11,9 @@ services:
     environment:
       - TZ=Asia/Shanghai
       - NODETYPE=${NODETYPE}
-      - MONGODB_PWD=${MONGODB_PWD}
+      - MONGODB_PWD=${MONGODB_PWD:?required}
+      - FLASK_SECRET_KEY=${FLASK_SECRET_KEY:?required}
+      - E_TO=${E_TO:-}
     ports:
       - "31002:31001"
     volumes:
@@ -34,5 +36,5 @@ services:
     environment:
       TZ: Asia/Shanghai
       MONGO_INITDB_ROOT_USERNAME: root
-      MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_PWD:-mongodb_pwd1234}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_PWD:?required}
     command: mongod --directoryperdb --port 27017
