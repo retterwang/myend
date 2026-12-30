@@ -58,14 +58,3 @@ class MyMongo1():
 
     def delete(self, tiaojian: dict):
         self.table_user.delete_one(tiaojian)
-
-
-if __name__ == '__main__':
-    table = 'test1'
-    x = MyMongo1(table).find({"_id": "202040030805"})
-    print(x)
-    MyMongo1(table).save(
-        [{"_id": "111", "名字112345": "qeqw1re1332"},
-         {"_id": "222", "名字112345": "qeqw1re1332"}])
-    # 更新
-    # MyMongo1(table).update({"_id": "202040030805"}, {" 字112345": "11xxx"})
