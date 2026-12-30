@@ -3,7 +3,7 @@ name = ""
 version = ""
 description = ""
 authors = [
-    {name = "pscly", email = "pscly@outlook.com"},
+    {name = "pscly"},
 ]
 dependencies = [
     "certifi==2021.5.30",
@@ -34,4 +34,3 @@ build-backend = "pdm.pep517.api"
 
 [tool.pdm.scripts]
 start = "python app.py"
-
