@@ -1,5 +1,4 @@
 # Byte-compiled / optimized / DLL files
-# @pscly@outlook.com
 __pycache__/
 *.py[cod]
 *$py.class
@@ -137,3 +136,18 @@ __pypackages__
 
 up_files/
 mongo_*/
+
+# Local runtime state
+.env
+.env.*
+!.env.example
+y_data.yaml
+*.db
+*.db-*
+*.sqlite*
+*.log
+*.pem
+*.key
+**/configs/x.json
+**/configs/y_data.json
+**/data/*.txt
