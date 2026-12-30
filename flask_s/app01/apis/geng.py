@@ -50,7 +50,7 @@ def ddns():
     ip = request.args.get('ip') or request.form.get('ip') or request.headers.get('X-Forwarded-For', request.remote_addr)
     ym = request.args.get('ym') or request.form.get('ym') or 'pscly.cn' # 域名1 :pscly.cn
     name = request.args.get('name') or request.form.get('name')  # 域名2 :wc1
-    ym_id = request.args.get('ym_id') or request.form.get('ym_id')  # 例如 1178299063
+    ym_id = request.args.get('ym_id') or request.form.get('ym_id')
     y = request.args.get('y') or request.form.get('y') or ''
     v = request.args.get('v') or request.form.get('v') or ''
     r_len = request.args.get('r_len') or request.form.get('r_len') or '5'   # 返回的历史ip长度
